@@ -75,7 +75,7 @@ cd Tor-router
 Make the script executable:
 
 ```bash
-chmod +x tor_router.py
+chmod +x Torrouter.py
 ```
 
 ---
@@ -85,13 +85,13 @@ chmod +x tor_router.py
 Run the tool:
 
 ```bash
-python3 tor_router.py
+python3 Torrouter.py
 ```
 
 Or:
 
 ```bash
-./tor_router.py
+./Torrouter.py
 ```
 
 ---
