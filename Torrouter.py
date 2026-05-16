@@ -96,22 +96,26 @@ def print_banner():
 
 def print_status_panel(ip: str, is_tor: bool):
     import re
-    w = 42
+    w = 44
     border = G if is_tor else R
     status_str = green("● ON  — Tor Active") if is_tor else red("● OFF — Not Connected")
     title = "Status"
     pad = (w - len(title)) // 2
 
+    def strip(s):
+        return re.sub(r'\033\[[0-9;]*m', '', s)
+
     def row(label, value):
-        line = f"  {dim(label)}: {value}"
-        visible = re.sub(r'\033\[[0-9;]*m', '', line)
-        return line + " " * max(w - len(visible) + 2, 1)
+        content = f" {dim(label)}: {value} "
+        visible_len = len(strip(content))
+        padding = w - visible_len
+        return content + " " * max(padding, 0)
 
     print(f"{border}  ┌{'─' * w}┐{RST}")
     print(f"{border}  │{RST}{' ' * pad}{white(title)}{' ' * (w - pad - len(title))}{border}│{RST}")
     print(f"{border}  ├{'─' * w}┤{RST}")
-    print(f"{border}  │{RST} {row('Tor Routing', status_str)}{border}│{RST}")
-    print(f"{border}  │{RST} {row('IP Address ', magenta(ip))}{border}│{RST}")
+    print(f"{border}  │{RST}{row('Tor Routing', status_str)}{border}│{RST}")
+    print(f"{border}  │{RST}{row('IP Address ', magenta(ip))}{border}│{RST}")
     print(f"{border}  └{'─' * w}┘{RST}\n")
 
 def print_menu(is_tor: bool):
